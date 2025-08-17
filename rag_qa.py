@@ -175,7 +175,38 @@ def ask_question(qa_chain, question):
         for doc in result['source_documents']:
             print(f"  • {doc.metadata['source']} (页码: {doc.metadata.get('page', '未知')})")
     
-    return result
+    # 为Web接口添加结构化结果
+    structured_result = {
+        'result': final_answer,
+        'thinking': thinking,
+        'source_documents': result['source_documents']
+    }
+    
+    return structured_result
+
+def ask_question_web(qa_chain, question):
+    """专门为Web接口设计的问答函数，返回结构化数据"""
+    try:
+        result = qa_chain.invoke({"query": question})
+        
+        # 解析响应
+        thinking, final_answer = parse_response(result['result'])
+        
+        # 返回结构化结果
+        return {
+            'result': final_answer,
+            'thinking': thinking,
+            'source_documents': result['source_documents'],
+            'success': True
+        }
+    except Exception as e:
+        return {
+            'result': f"处理问题时发生错误: {str(e)}",
+            'thinking': None,
+            'source_documents': [],
+            'success': False,
+            'error': str(e)
+        }
 
 # 使用示例
 if __name__ == "__main__":

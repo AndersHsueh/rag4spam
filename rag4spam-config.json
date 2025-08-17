@@ -60,5 +60,11 @@
     "debug_mode": false,
     "verbose": true,
     "cache_embeddings": true
+  },
+  "web": {
+    "port": 5766,
+    "host": "0.0.0.0",
+    "debug": false,
+    "auto_reload": true
   }
 }

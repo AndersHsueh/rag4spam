@@ -9,3 +9,4 @@ chromadb==0.4.24
 requests==2.31.0
 torch
 transformers
+flask==3.0.3
