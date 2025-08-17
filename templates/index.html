@@ -486,8 +486,7 @@
                             <strong><i class="bi bi-file-text"></i> 参考文档：</strong>
                             ${metadata.source_documents.map(doc => `
                                 <div class="source-doc">
-                                    <strong>文档 ${doc.index}:</strong> ${doc.source} (第${doc.page}页)<br>
-                                    <em>${doc.content}</em>
+                                    <strong>文档 ${doc.index}:</strong> ${doc.filename} (第${doc.page}页)
                                 </div>
                             `).join('')}
                         </div>

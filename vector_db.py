@@ -14,7 +14,7 @@ def get_local_embeddings():
     embeddings_config = config.get_embeddings_config()
     return HuggingFaceEmbeddings(
         model_name=embeddings_config.get("model_name", "sentence-transformers/all-MiniLM-L6-v2"),
-        model_kwargs={'device': embeddings_config.get("device", "cpu")},
+        model_kwargs={'device': embeddings_config.get("device", "mps")},
         encode_kwargs={'normalize_embeddings': embeddings_config.get("normalize_embeddings", True)}
     )
 
@@ -79,11 +79,27 @@ def load_vector_db():
         raise ValueError(f"向量数据库不存在: {PERSIST_DIRECTORY}，请先运行 create_vector_db()")
     
     embeddings = get_local_embeddings()
-    db = Chroma(
-        persist_directory=PERSIST_DIRECTORY,
-        embedding_function=embeddings
-    )
-    return db
+    
+    try:
+        # 尝试加载现有数据库，不指定collection_name让ChromaDB自动处理
+        db = Chroma(
+            persist_directory=PERSIST_DIRECTORY,
+            embedding_function=embeddings
+        )
+        
+        # 测试数据库连接
+        try:
+            count = db._collection.count()
+            print(f"✅ 成功加载向量数据库，包含 {count} 个文档")
+            return db
+        except:
+            # 如果计数失败，可能是空数据库，返回但给出警告
+            print("⚠️ 向量数据库为空或无法访问，可能需要重新创建")
+            return db
+        
+    except Exception as e:
+        print(f"❌ 加载向量数据库失败: {e}")
+        raise ValueError(f"无法加载向量数据库: {e}，请删除 {PERSIST_DIRECTORY} 目录并重新运行 vector_db.py")
 
 if __name__ == "__main__":
     # 确保输出目录存在

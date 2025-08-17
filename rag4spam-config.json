@@ -48,7 +48,7 @@
   "ui": {
     "language": "zh-cn",
     "show_thinking_process": true,
-    "show_source_documents": true,
+    "show_source_documents": false,
     "max_thinking_box_width": 70
   },
   "logging": {

@@ -82,14 +82,22 @@ def api_ask():
         processing_time = time.time() - start_time
         
         if result:
-            # 构建源文档信息
+            # 构建源文档信息 - 只显示文档标题和页码，不显示内容
             source_docs = []
             if 'source_documents' in result:
                 for i, doc in enumerate(result['source_documents']):
+                    # 从完整路径中提取文件名
+                    source_path = doc.metadata.get('source', '未知来源')
+                    if source_path and source_path != '未知来源':
+                        # 提取文件名（去掉路径）
+                        filename = os.path.basename(source_path)
+                    else:
+                        filename = '未知文档'
+                    
                     source_docs.append({
                         'index': i + 1,
-                        'content': doc.page_content[:200] + '...' if len(doc.page_content) > 200 else doc.page_content,
-                        'source': doc.metadata.get('source', '未知来源'),
+                        'filename': filename,
+                        'source': source_path,
                         'page': doc.metadata.get('page', 0)
                     })
             
