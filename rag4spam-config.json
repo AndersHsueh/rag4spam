@@ -1,0 +1,64 @@
+{
+  "project": {
+    "name": "Ford汽车知识库RAG系统",
+    "version": "1.0.0",
+    "description": "基于Ford汽车PDF文档的检索增强生成问答系统"
+  },
+  "llm": {
+    "provider": "lm_studio",
+    "base_url": "http://localhost:1234/v1",
+    "api_key": "not_needed",
+    "model_name": "openai/gpt-oss-20b",
+    "temperature": 0.1,
+    "max_tokens": 16384,
+    "timeout": 30
+  },
+  "embeddings": {
+    "provider": "huggingface",
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "device": "cpu",
+    "normalize_embeddings": true
+  },
+  "vector_database": {
+    "provider": "chroma",
+    "persist_directory": "./chroma_db",
+    "collection_name": "ford_documents",
+    "chunk_size": 1000,
+    "chunk_overlap": 200
+  },
+  "pdf_sources": [
+    {
+      "name": "Ford乘用车",
+      "path": "./Cars",
+      "description": "Ford乘用车系列PDF文档",
+      "enabled": true
+    },
+    {
+      "name": "Ford商用车",
+      "path": "./Vans&Pickups",
+      "description": "Ford货车和皮卡系列PDF文档",
+      "enabled": true
+    }
+  ],
+  "retrieval": {
+    "search_type": "similarity",
+    "k": 3,
+    "score_threshold": 0.5
+  },
+  "ui": {
+    "language": "zh-cn",
+    "show_thinking_process": true,
+    "show_source_documents": true,
+    "max_thinking_box_width": 70
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "./logs/rag_system.log"
+  },
+  "development": {
+    "debug_mode": false,
+    "verbose": true,
+    "cache_embeddings": true
+  }
+}
